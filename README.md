@@ -23,7 +23,7 @@ The variable is ignored if the admin itself is the adapter under test.
 
 <!-- ### **WORK IN PROGRESS** -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.0.2 (2026-11-29)
 -   (@GermanBluefox) Fixed: `installJsController()` runs `setup first` also after installing js-controller from npm, because js-controller 8 has no install script any more (js-controller#3673); the GUI tests waited forever
 
 ### 4.0.1 (2026-10-15)
