@@ -504,22 +504,25 @@ async function installJsController(
                     cwd: `${rootDir}tmp/`,
                     stdio: [0, 1, 2],
                 });
-            } else {
-                console.log('Setup js-controller...');
-                let __pid: ChildProcess;
-                if (debug) {
-                    // start controller
-                    __pid = exec(`node iobroker.js setup first`, {
-                        cwd: `${rootDir}tmp/node_modules/iobroker.js-controller`,
-                    });
-                } else {
-                    __pid = fork(`iobroker.js`, ['setup', 'first'], {
-                        cwd: `${rootDir}tmp/node_modules/iobroker.js-controller`,
-                        stdio: [0, 1, 2, 'ipc'],
-                    });
-                }
-                await waitForEndAsync(__pid);
             }
+
+            // js-controller 8 has no install script any more (npm 12 skips them, js-controller#3673), so
+            // `setup first` is called here also after a fresh installation. Older versions ran it in their
+            // install script already; it runs on every upgrade too, so calling it again does no harm.
+            console.log('Setup js-controller...');
+            let __pid: ChildProcess;
+            if (debug) {
+                // start controller
+                __pid = exec(`node iobroker.js setup first`, {
+                    cwd: `${rootDir}tmp/node_modules/iobroker.js-controller`,
+                });
+            } else {
+                __pid = fork(`iobroker.js`, ['setup', 'first'], {
+                    cwd: `${rootDir}tmp/node_modules/iobroker.js-controller`,
+                    stdio: [0, 1, 2, 'ipc'],
+                });
+            }
+            await waitForEndAsync(__pid);
 
             // let npm install admin and run setup
             await checkIsControllerInstalledAsync();

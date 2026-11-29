@@ -23,6 +23,9 @@ The variable is ignored if the admin itself is the adapter under test.
 
 <!-- ### **WORK IN PROGRESS** -->
 ## Changelog
+### **WORK IN PROGRESS**
+-   (@GermanBluefox) Fixed: `installJsController()` runs `setup first` also after installing js-controller from npm, because js-controller 8 has no install script any more (js-controller#3673); the GUI tests waited forever
+
 ### 4.0.1 (2026-10-15)
 -   (@GermanBluefox) Fixed `startController(callback)` and `startController(onObjectChange, onStateChange, callback)`: the callback was never called, so the test hung until its timeout (broken since 2.1.0)
 
